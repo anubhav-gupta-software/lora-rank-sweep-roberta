@@ -1,0 +1,32 @@
+{
+  "dataset": "glue/sst2",
+  "source_split": "train",
+  "seed": 42,
+  "n_dev": 2000,
+  "method": "stratified sample without replacement; largest-remainder allocation; numpy.random.Generator; indices sorted after sampling",
+  "label_names": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "allocation": {
+    "negative": 884,
+    "positive": 1116
+  },
+  "source_label_counts": {
+    "negative": 29780,
+    "positive": 37569
+  },
+  "dev_label_counts": {
+    "negative": 884,
+    "positive": 1116
+  },
+  "train_label_counts": {
+    "negative": 28896,
+    "positive": 36453
+  },
+  "source_size": 67349,
+  "train_size": 65349,
+  "dev_size": 2000,
+  "official_validation_size": 872,
+  "official_validation_used_for_split": false
+}
