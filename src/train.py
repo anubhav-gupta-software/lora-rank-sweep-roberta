@@ -182,12 +182,15 @@ def default_output_dir(
     eval_split: str,
     target_modules: list[str],
     limited: bool,
+    purpose: str = "experiment",
 ) -> Path:
     learning_rate_text = f"{learning_rate:.0e}".replace("e-0", "e-").replace("e+0", "e+")
     targets = "+".join(target_modules)
     name = f"lora-r{rank}-{targets}-lr{learning_rate_text}-{eval_split}"
     if limited:
         name = f"debug-{name}"
+    if purpose == "lr_selection":
+        return ROOT / "outputs" / "lr_selection" / name
     return ROOT / "outputs" / name
 
 
@@ -204,13 +207,22 @@ def train_lora(
     fp16: bool | None = None,
     seed: int = SEED,
     force: bool = False,
+    purpose: str = "experiment",
 ) -> dict:
-    """Train one LoRA run and write ``results.json`` plus the adapter checkpoint."""
+    """Train one LoRA run and write ``results.json`` plus the adapter checkpoint.
+
+    ``purpose="experiment"`` marks a run for the main result table when it is
+    not a truncated smoke test. ``purpose="lr_selection"`` is tuning only.
+    """
+    if purpose not in {"experiment", "lr_selection"}:
+        raise ValueError(f"purpose must be 'experiment' or 'lr_selection', got {purpose}")
     if target_modules is None:
         target_modules = list(DEFAULT_TARGET_MODULES)
     limited = max_steps > 0 or max_train_samples is not None or max_eval_samples is not None
     if output_dir is None:
-        output_dir = default_output_dir(rank, learning_rate, eval_split, target_modules, limited)
+        output_dir = default_output_dir(
+            rank, learning_rate, eval_split, target_modules, limited, purpose=purpose
+        )
     output_dir = Path(output_dir)
     results_path = output_dir / "results.json"
     if results_path.exists():
@@ -273,7 +285,8 @@ def train_lora(
     tokenizer.save_pretrained(output_dir / "adapter")
 
     results = {
-        "reported": not limited,
+        "reported": purpose == "experiment" and not limited,
+        "purpose": purpose,
         "config": {
             "model": MODEL_NAME,
             "rank": rank,
