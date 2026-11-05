@@ -14,7 +14,10 @@ from src.data import ROOT
 CONFIG_DIR = ROOT / "configs"
 LORA_LR_PATH = CONFIG_DIR / "lora_learning_rate.json"
 LORA_LR_SELECTION_PATH = CONFIG_DIR / "lora_lr_selection.json"
+FULL_LR_PATH = CONFIG_DIR / "full_learning_rate.json"
+FULL_LR_SELECTION_PATH = CONFIG_DIR / "full_lr_selection.json"
 PAPER_LORA_LR = 5e-4
+ROBERTA_SST2_FULL_LR = 1e-5
 
 
 def load_lora_learning_rate() -> float:
@@ -42,3 +45,29 @@ def save_lora_learning_rate(learning_rate: float, selection: dict) -> None:
     }
     LORA_LR_PATH.write_text(json.dumps(locked, indent=2) + "\n")
     LORA_LR_SELECTION_PATH.write_text(json.dumps(selection, indent=2) + "\n")
+
+
+def load_full_learning_rate() -> float:
+    """Return the locked full fine-tuning learning rate."""
+    if not FULL_LR_PATH.is_file():
+        raise FileNotFoundError(
+            f"Locked full fine-tuning learning rate not found at {FULL_LR_PATH}. "
+            "Run scripts/select_full_lr.py on the development split first."
+        )
+    payload = json.loads(FULL_LR_PATH.read_text())
+    return float(payload["learning_rate"])
+
+
+def save_full_learning_rate(learning_rate: float, selection: dict) -> None:
+    """Write the locked full fine-tuning learning rate and selection table."""
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    locked = {
+        "learning_rate": learning_rate,
+        "eval_split": selection["eval_split"],
+        "seed": selection["seed"],
+        "candidates": selection["candidates"],
+        "selection_rule": selection["selection_rule"],
+        "chosen_from": "configs/full_lr_selection.json",
+    }
+    FULL_LR_PATH.write_text(json.dumps(locked, indent=2) + "\n")
+    FULL_LR_SELECTION_PATH.write_text(json.dumps(selection, indent=2) + "\n")
