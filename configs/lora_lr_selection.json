@@ -1,0 +1,75 @@
+{
+  "method": "LoRA learning-rate selection on the development split",
+  "rank": 8,
+  "target_modules": [
+    "query",
+    "value"
+  ],
+  "eval_split": "dev",
+  "seed": 42,
+  "epochs": 3,
+  "candidates": [
+    0.0001,
+    0.0002,
+    0.0005,
+    0.001
+  ],
+  "selection_rule": "highest development accuracy; exact ties prefer Hu et al. 5e-4; remaining ties prefer the smaller learning rate",
+  "paper_reference_learning_rate": 0.0005,
+  "runs": [
+    {
+      "learning_rate": 0.0001,
+      "accuracy": 0.933,
+      "eval_loss": 0.188420832157135,
+      "train_runtime_seconds": 339.5834362510004,
+      "peak_allocated_gpu_memory_bytes": 1358545408,
+      "lora_trainable_parameters": 294912,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/lora-r8-query+value-lr1e-4-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    {
+      "learning_rate": 0.0002,
+      "accuracy": 0.932,
+      "eval_loss": 0.1814454346895218,
+      "train_runtime_seconds": 351.0104143009994,
+      "peak_allocated_gpu_memory_bytes": 1362092544,
+      "lora_trainable_parameters": 294912,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/lora-r8-query+value-lr2e-4-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    {
+      "learning_rate": 0.0005,
+      "accuracy": 0.94,
+      "eval_loss": 0.1694648414850235,
+      "train_runtime_seconds": 350.39713493100135,
+      "peak_allocated_gpu_memory_bytes": 1363206656,
+      "lora_trainable_parameters": 294912,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/lora-r8-query+value-lr5e-4-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    {
+      "learning_rate": 0.001,
+      "accuracy": 0.9415,
+      "eval_loss": 0.16035528481006622,
+      "train_runtime_seconds": 348.1297978190014,
+      "peak_allocated_gpu_memory_bytes": 1360151040,
+      "lora_trainable_parameters": 294912,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/lora-r8-query+value-lr1e-3-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    }
+  ],
+  "chosen_learning_rate": 0.001,
+  "chosen_dev_accuracy": 0.9415
+}
