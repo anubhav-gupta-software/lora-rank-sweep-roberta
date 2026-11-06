@@ -1,0 +1,72 @@
+{
+  "method": "full fine-tuning learning-rate selection on the development split",
+  "eval_split": "dev",
+  "seed": 42,
+  "epochs": 3,
+  "candidates": [
+    1e-05,
+    2e-05,
+    3e-05,
+    5e-05
+  ],
+  "selection_rule": "highest development accuracy; exact ties prefer Liu et al. / fairseq 1e-5; remaining ties prefer the smaller learning rate",
+  "paper_reference_learning_rate": 1e-05,
+  "per_device_batch_size": 32,
+  "gradient_accumulation_steps": 1,
+  "runs": [
+    {
+      "learning_rate": 1e-05,
+      "accuracy": 0.955,
+      "eval_loss": 0.16419537365436554,
+      "train_runtime_seconds": 690.1188355080001,
+      "peak_allocated_gpu_memory_bytes": 2607333376,
+      "total_trainable_parameters": 124647170,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/full-lr1e-5-bs32x1-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    {
+      "learning_rate": 2e-05,
+      "accuracy": 0.957,
+      "eval_loss": 0.1775718331336975,
+      "train_runtime_seconds": 692.7805349789999,
+      "peak_allocated_gpu_memory_bytes": 2604417024,
+      "total_trainable_parameters": 124647170,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/full-lr2e-5-bs32x1-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    {
+      "learning_rate": 3e-05,
+      "accuracy": 0.9565,
+      "eval_loss": 0.1843567192554474,
+      "train_runtime_seconds": 692.2033763939999,
+      "peak_allocated_gpu_memory_bytes": 2609545216,
+      "total_trainable_parameters": 124647170,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/full-lr3e-5-bs32x1-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    {
+      "learning_rate": 5e-05,
+      "accuracy": 0.951,
+      "eval_loss": 0.20033575594425201,
+      "train_runtime_seconds": 691.7675153509999,
+      "peak_allocated_gpu_memory_bytes": 2604417024,
+      "total_trainable_parameters": 124647170,
+      "reported": false,
+      "purpose": "lr_selection",
+      "output_dir": "/content/outputs/lr_selection/full-lr5e-5-bs32x1-dev",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    }
+  ],
+  "chosen_learning_rate": 2e-05,
+  "chosen_dev_accuracy": 0.957
+}

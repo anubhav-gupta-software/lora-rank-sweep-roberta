@@ -1,0 +1,13 @@
+{
+  "learning_rate": 2e-05,
+  "eval_split": "dev",
+  "seed": 42,
+  "candidates": [
+    1e-05,
+    2e-05,
+    3e-05,
+    5e-05
+  ],
+  "selection_rule": "highest development accuracy; exact ties prefer Liu et al. / fairseq 1e-5; remaining ties prefer the smaller learning rate",
+  "chosen_from": "configs/full_lr_selection.json"
+}
