@@ -1,0 +1,64 @@
+{
+  "method": "matched-budget LoRA placement ablation on RoBERTa-base SST-2",
+  "learning_rate": 0.001,
+  "learning_rate_source": "configs/lora_learning_rate.json",
+  "eval_split": "validation",
+  "seed": 42,
+  "epochs": 3,
+  "matched_lora_parameters": 294912,
+  "single_seed": true,
+  "accuracy_delta_A_minus_B_pp": 1.9495412844036664,
+  "runs": [
+    {
+      "arm": "A",
+      "label": "query+value",
+      "rank": 8,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "learning_rate": 0.001,
+      "accuracy": 0.9495412844036697,
+      "eval_loss": 0.19166827201843262,
+      "lora_trainable_parameters": 294912,
+      "classification_head_parameters": 592130,
+      "total_trainable_parameters": 887042,
+      "train_runtime_seconds": 340.93608318800034,
+      "peak_allocated_gpu_memory_bytes": 1360151040,
+      "train_examples": 65349,
+      "eval_examples": 872,
+      "reported": true,
+      "purpose": "experiment",
+      "seed": 42,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "output_dir": "/content/outputs/lora-r8-query+value-lr1e-3-validation",
+      "source": "results/rank_sweep.json"
+    },
+    {
+      "arm": "B",
+      "label": "query-only",
+      "rank": 16,
+      "target_modules": [
+        "query"
+      ],
+      "learning_rate": 0.001,
+      "accuracy": 0.930045871559633,
+      "eval_loss": 0.20410144329071045,
+      "lora_trainable_parameters": 294912,
+      "classification_head_parameters": 592130,
+      "total_trainable_parameters": 887042,
+      "train_runtime_seconds": 311.063662928,
+      "peak_allocated_gpu_memory_bytes": 1319633408,
+      "train_examples": 65349,
+      "eval_examples": 872,
+      "reported": true,
+      "purpose": "experiment",
+      "seed": 42,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "output_dir": "/content/outputs/lora-r16-query-lr1e-3-validation",
+      "source": "trained"
+    }
+  ]
+}
