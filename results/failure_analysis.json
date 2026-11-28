@@ -1,0 +1,472 @@
+{
+  "method": "failure analysis for LoRA rank sweep / ablation",
+  "single_seed": true,
+  "seed": 42,
+  "best_lora": {
+    "rank": 8,
+    "accuracy": 0.9495412844036697,
+    "lora_trainable_parameters": 294912
+  },
+  "worst_lora": {
+    "rank": 1,
+    "learning_rate": 0.001,
+    "accuracy": 0.9357798165137615,
+    "eval_loss": 0.21080927550792694,
+    "lora_trainable_parameters": 36864,
+    "classification_head_parameters": 592130,
+    "total_trainable_parameters": 628994,
+    "train_runtime_seconds": 334.92956571300056,
+    "peak_allocated_gpu_memory_bytes": 1354220032,
+    "train_examples": 65349,
+    "eval_examples": 872,
+    "reported": true,
+    "purpose": "experiment",
+    "seed": 42,
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "output_dir": "/content/outputs/lora-r1-query+value-lr1e-3-validation"
+  },
+  "underperforming_configs": [
+    {
+      "rank": 1,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9357798165137615,
+      "accuracy_pp": 93.57798165137615,
+      "gap_from_best_pp": 1.3761467889908232,
+      "lora_trainable_parameters": 36864,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 2,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9369266055045872,
+      "accuracy_pp": 93.69266055045871,
+      "gap_from_best_pp": 1.2614678899082605,
+      "lora_trainable_parameters": 73728,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 4,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9380733944954128,
+      "accuracy_pp": 93.80733944954129,
+      "gap_from_best_pp": 1.1467889908256836,
+      "lora_trainable_parameters": 147456,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 16,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9369266055045872,
+      "accuracy_pp": 93.69266055045871,
+      "gap_from_best_pp": 1.2614678899082605,
+      "lora_trainable_parameters": 589824,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 32,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9403669724770642,
+      "accuracy_pp": 94.03669724770643,
+      "gap_from_best_pp": 0.9174311926605441,
+      "lora_trainable_parameters": 1179648,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 64,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9426605504587156,
+      "accuracy_pp": 94.26605504587155,
+      "gap_from_best_pp": 0.6880733944954187,
+      "lora_trainable_parameters": 2359296,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    }
+  ],
+  "all_rank_gaps": [
+    {
+      "rank": 1,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9357798165137615,
+      "accuracy_pp": 93.57798165137615,
+      "gap_from_best_pp": 1.3761467889908232,
+      "lora_trainable_parameters": 36864,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 2,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9369266055045872,
+      "accuracy_pp": 93.69266055045871,
+      "gap_from_best_pp": 1.2614678899082605,
+      "lora_trainable_parameters": 73728,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 4,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9380733944954128,
+      "accuracy_pp": 93.80733944954129,
+      "gap_from_best_pp": 1.1467889908256836,
+      "lora_trainable_parameters": 147456,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 8,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9495412844036697,
+      "accuracy_pp": 94.95412844036697,
+      "gap_from_best_pp": 0.0,
+      "lora_trainable_parameters": 294912,
+      "underperforming": false,
+      "note": "best LoRA"
+    },
+    {
+      "rank": 16,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9369266055045872,
+      "accuracy_pp": 93.69266055045871,
+      "gap_from_best_pp": 1.2614678899082605,
+      "lora_trainable_parameters": 589824,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 32,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9403669724770642,
+      "accuracy_pp": 94.03669724770643,
+      "gap_from_best_pp": 0.9174311926605441,
+      "lora_trainable_parameters": 1179648,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    },
+    {
+      "rank": 64,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "accuracy": 0.9426605504587156,
+      "accuracy_pp": 94.26605504587155,
+      "gap_from_best_pp": 0.6880733944954187,
+      "lora_trainable_parameters": 2359296,
+      "underperforming": true,
+      "note": ">=0.5 pp behind best"
+    }
+  ],
+  "ablation": {
+    "matched_lora_parameters": 294912,
+    "arm_a_accuracy": 0.9495412844036697,
+    "arm_b_accuracy": 0.930045871559633,
+    "accuracy_delta_A_minus_B_pp": 1.9495412844036664,
+    "note": "Query-only r=16 underperforms matched-budget query+value r=8 by 1.95 pp on this seed."
+  },
+  "underperform_threshold_pp": 0.5,
+  "representative_errors": [
+    {
+      "rank": 8,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "adapter_dir": "/content/outputs/lora-r8-query+value-lr1e-3-validation/adapter",
+      "eval_split": "validation",
+      "eval_examples": 872,
+      "accuracy": 0.9495412844036697,
+      "n_errors": 44,
+      "examples": [
+        {
+          "validation_index": 183,
+          "sentence": "the lower your expectations , the more you 'll enjoy it . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9985144734382629
+        },
+        {
+          "validation_index": 92,
+          "sentence": "you wo n't like roger , but you will quickly recognize him . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9984316229820251
+        },
+        {
+          "validation_index": 519,
+          "sentence": "moretti 's compelling anatomy of grief and the difficult process of adapting to loss . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9983056783676147
+        },
+        {
+          "validation_index": 95,
+          "sentence": "this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9968626499176025
+        },
+        {
+          "validation_index": 399,
+          "sentence": "if director michael dowse only superficially understands his characters , he does n't hold them in contempt . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9946476817131042
+        },
+        {
+          "validation_index": 171,
+          "sentence": "rarely has leukemia looked so shimmering and benign . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9939106702804565
+        },
+        {
+          "validation_index": 760,
+          "sentence": "writer/director joe carnahan 's grimy crime drama is a manual of precinct cliches , but it moves fast enough to cover its clunky dialogue and lapses in logic . ",
+          "true_label": 1,
+          "true_label_name": "positive",
+          "pred_label": 0,
+          "pred_label_name": "negative",
+          "pred_confidence": 0.9923018217086792
+        },
+        {
+          "validation_index": 791,
+          "sentence": "it 's somewhat clumsy and too lethargically paced -- but its story about a mysterious creature with psychic abilities offers a solid build-up , a terrific climax , and some nice chills along the way . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9922818541526794
+        }
+      ],
+      "role": "best_lora"
+    },
+    {
+      "rank": 1,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "adapter_dir": "/content/outputs/lora-r1-query+value-lr1e-3-validation/adapter",
+      "eval_split": "validation",
+      "eval_examples": 872,
+      "accuracy": 0.9357798165137615,
+      "n_errors": 56,
+      "examples": [
+        {
+          "validation_index": 519,
+          "sentence": "moretti 's compelling anatomy of grief and the difficult process of adapting to loss . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9982512593269348
+        },
+        {
+          "validation_index": 399,
+          "sentence": "if director michael dowse only superficially understands his characters , he does n't hold them in contempt . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.997689962387085
+        },
+        {
+          "validation_index": 92,
+          "sentence": "you wo n't like roger , but you will quickly recognize him . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9973888993263245
+        },
+        {
+          "validation_index": 183,
+          "sentence": "the lower your expectations , the more you 'll enjoy it . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9970735311508179
+        },
+        {
+          "validation_index": 791,
+          "sentence": "it 's somewhat clumsy and too lethargically paced -- but its story about a mysterious creature with psychic abilities offers a solid build-up , a terrific climax , and some nice chills along the way . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9966511130332947
+        },
+        {
+          "validation_index": 282,
+          "sentence": "while there 's something intrinsically funny about sir anthony hopkins saying ` get in the car , bitch , ' this jerry bruckheimer production has little else to offer ",
+          "true_label": 1,
+          "true_label_name": "positive",
+          "pred_label": 0,
+          "pred_label_name": "negative",
+          "pred_confidence": 0.9943647384643555
+        },
+        {
+          "validation_index": 112,
+          "sentence": "hilariously inept and ridiculous . ",
+          "true_label": 1,
+          "true_label_name": "positive",
+          "pred_label": 0,
+          "pred_label_name": "negative",
+          "pred_confidence": 0.9935467839241028
+        },
+        {
+          "validation_index": 95,
+          "sentence": "this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9935362339019775
+        }
+      ],
+      "role": "weak_rank"
+    },
+    {
+      "rank": 16,
+      "target_modules": [
+        "query"
+      ],
+      "adapter_dir": "/content/outputs/lora-r16-query-lr1e-3-validation/adapter",
+      "eval_split": "validation",
+      "eval_examples": 872,
+      "accuracy": 0.930045871559633,
+      "n_errors": 61,
+      "examples": [
+        {
+          "validation_index": 519,
+          "sentence": "moretti 's compelling anatomy of grief and the difficult process of adapting to loss . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9992669224739075
+        },
+        {
+          "validation_index": 791,
+          "sentence": "it 's somewhat clumsy and too lethargically paced -- but its story about a mysterious creature with psychic abilities offers a solid build-up , a terrific climax , and some nice chills along the way . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.998852014541626
+        },
+        {
+          "validation_index": 282,
+          "sentence": "while there 's something intrinsically funny about sir anthony hopkins saying ` get in the car , bitch , ' this jerry bruckheimer production has little else to offer ",
+          "true_label": 1,
+          "true_label_name": "positive",
+          "pred_label": 0,
+          "pred_label_name": "negative",
+          "pred_confidence": 0.9960624575614929
+        },
+        {
+          "validation_index": 862,
+          "sentence": "it 's inoffensive , cheerful , built to inspire the young people , set to an unending soundtrack of beach party pop numbers and aside from its remarkable camerawork and awesome scenery , it 's about as exciting as a sunburn . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9938547015190125
+        },
+        {
+          "validation_index": 92,
+          "sentence": "you wo n't like roger , but you will quickly recognize him . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.991818904876709
+        },
+        {
+          "validation_index": 171,
+          "sentence": "rarely has leukemia looked so shimmering and benign . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9917328357696533
+        },
+        {
+          "validation_index": 183,
+          "sentence": "the lower your expectations , the more you 'll enjoy it . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9908874034881592
+        },
+        {
+          "validation_index": 95,
+          "sentence": "this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms . ",
+          "true_label": 0,
+          "true_label_name": "negative",
+          "pred_label": 1,
+          "pred_label_name": "positive",
+          "pred_confidence": 0.9872342944145203
+        }
+      ],
+      "role": "ablation_query_only"
+    }
+  ]
+}
