@@ -15,18 +15,36 @@ CIS 4930 Generative AI · University of South Florida · single-seed (**42**)
 - Flatness rule (proposal): r=16 → r=64 gains **0.57 pp** → not flat by the &lt;0.5 pp rule; best accuracy is still **r=8**.
 - Placement ablation at matched budget: Q+V r=8 beats Q-only r=16 by **+1.95 pp**.
 
-See `results/tables.md` and `results/figures/` for the full tables and plots.
+Committed JSON under `results/` is the source of truth for every reported number.
+
+## Quick start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1) Confirm committed headline numbers (no GPU required)
+python scripts/verify_numbers.py
+
+# 2) Smoke test: tiny LoRA run, <10 minutes on one GPU/CPU
+python scripts/smoke_test.py
+```
+
+- `verify_numbers.py` checks that `results/*.json` match the README/report headlines.
+- `smoke_test.py` runs the training pipeline end to end on a tiny subset (`reported: false`).
+- Full T4 experiments are **not** re-run by these commands; use the notebooks below only if you need to regenerate them.
 
 ## Repository layout
 
 | Path | Role |
 | --- | --- |
 | `src/` | Data split, LoRA training, full FT training, locked-LR helpers |
-| `scripts/` | Split, LR selection, sweep, full FT, ablation, failure analysis, plots |
+| `scripts/` | Split, LR selection, sweep, full FT, ablation, failure analysis, plots, smoke, verify |
 | `configs/` | Locked learning rates and selection tables |
 | `data/splits/` | Fixed stratified development holdout indices |
 | `results/` | Committed experiment JSON, tables, figures |
-| `*.ipynb` | Colab entry points |
+| `*.ipynb` | Colab entry points for full GPU runs |
 | `LIMITATIONS.md` | Scope and interpretation constraints |
 | `CONTRIBUTIONS.md` | Sources, pins, and what this project changes |
 
@@ -40,38 +58,31 @@ pip install -r requirements.txt
 
 Colab notebooks install the non-torch pins themselves and use Colab’s CUDA torch. Local `torch==2.8.0` in `requirements.txt` is the Mac pin.
 
-## Reproduce / runbook
+## Full experiment runbook (Colab T4)
 
 Reported GPU experiments were run on **Google Colab Tesla T4** with fp16. Upload `src/`, `scripts/`, `configs/`, `data/splits/`, and any needed `results/*.json`, then open the matching notebook and **Run all**.
 
 | Step | Notebook / command | Output |
 | --- | --- | --- |
-| Smoke | `smoke_test.ipynb` | debug run (`reported: false`) |
+| Smoke | `smoke_test.ipynb` or `python scripts/smoke_test.py` | debug run (`reported: false`) |
 | LoRA LR selection | `select_lora_lr.ipynb` | `configs/lora_learning_rate.json` |
 | Rank sweep | `run_rank_sweep.ipynb` | `results/rank_sweep.json` |
 | Full FT | `run_full_finetune.ipynb` | `results/full_finetune.json` |
 | Ablation | `run_ablation.ipynb` | `results/ablation.json` |
 | Failure analysis | `analyze_failures.ipynb` | `results/failure_analysis.json` |
 
-Equivalent CLI examples (from repo root, after the locked LRs exist):
-
 ```bash
-python scripts/make_split.py
+python scripts/make_split.py          # already committed under data/splits/
 python scripts/select_lora_lr.py
 python scripts/run_rank_sweep.py
 python scripts/run_full_finetune.py
 python scripts/run_ablation.py
 python scripts/analyze_failures.py --with-errors --train-if-missing
-```
-
-### Local (no GPU required)
-
-```bash
-# Rebuild figures and markdown tables from committed JSON
 python scripts/make_plots.py
+python scripts/verify_numbers.py
 ```
 
-Adapter checkpoints under `outputs/` are gitignored. Committed artifacts under `results/` and `configs/` are the source of truth for reported numbers.
+Adapter checkpoints under `outputs/` are gitignored.
 
 ## Method in brief
 
@@ -83,6 +94,6 @@ Adapter checkpoints under `outputs/` are gitignored. Committed artifacts under `
 
 ## Docs
 
-- Proposal contribution table and pins: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md)
+- Contribution table and pins: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md)
 - How to read the numbers: [`LIMITATIONS.md`](LIMITATIONS.md)
 - Result tables: [`results/tables.md`](results/tables.md)
